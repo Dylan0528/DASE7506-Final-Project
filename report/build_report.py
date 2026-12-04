@@ -20,7 +20,41 @@ RES = os.path.join(CODE, "results")
 FIG = os.path.join(CODE, "figures")
 CKPT = os.path.join(CODE, "checkpoints")
 
-REPO_URL = "https://github.com/<your-account>/verifier-breakeven"
+# --------------------------------------------------------------- author / repo
+# Fill these two in before submitting. They are the only two things in the
+# report that are not derived from a result file.
+AUTHOR_NAME = os.environ.get("AUTHOR_NAME", "Student Name")
+AUTHOR_EMAIL = os.environ.get("AUTHOR_EMAIL", "u1234567@connect.hku.hk")
+REPO_FALLBACK = "https://github.com/<your-account>/verifier-breakeven"
+
+
+def _repo_url() -> str:
+    """Prefer $REPO_URL, then the actual git remote, then the placeholder.
+
+    Once `git remote add origin ...` is done, the abstract picks up the real
+    URL on the next build and the placeholder disappears by itself.
+    """
+    env = os.environ.get("REPO_URL")
+    if env:
+        return env
+    try:
+        import subprocess
+        url = subprocess.check_output(
+            ["git", "-C", os.path.join(HERE, ".."), "remote", "get-url", "origin"],
+            stderr=subprocess.DEVNULL, text=True).strip()
+    except Exception:
+        return REPO_FALLBACK
+    if not url:
+        return REPO_FALLBACK
+    if url.startswith("git@") and ":" in url:
+        host, path = url[4:].split(":", 1)
+        url = f"https://{host}/{path}"
+    if url.endswith(".git"):
+        url = url[:-4]
+    return url
+
+
+REPO_URL = _repo_url()
 STEPS = "5,000"
 TRAIN_MIN = {"cot_s": 3.7, "cot_m": 7.0, "cot_l": 22.4, "direct_m": 1.9}
 
@@ -161,10 +195,10 @@ def build():
           "in Best-of-N Reranking",
           style="paper title", align="c")
     for i, line in enumerate([
-            "Student Name",
+            AUTHOR_NAME,
             "Department of Data and Systems Engineering",
             "The University of Hong Kong, Hong Kong, China",
-            "u1234567@connect.hku.hk"]):
+            AUTHOR_EMAIL]):
         p_ = r.par(line, style="Author", align="c", size=10.5 if i == 0 else 9.5,
                    space_before=0, space_after=0)
         p_.paragraph_format.line_spacing = 1.0

@@ -1,0 +1,73 @@
+building train data...
+  cached 12800 rows from checkpoints\vdata_train_1600_8.pt
+building test data...
+  cached 1600 rows from checkpoints\vdata_test_200_8.pt
+fit 10972  val 1828
+train rows 10972  test rows 1600  policy positive rate 0.448
+verifier params 621440 block 184
+step 0 loss 3.1838
+step 200 loss 0.2084
+step 400 loss 0.1879
+step 600 loss 0.1634
+step 800 loss 0.1924
+step 1000 loss 0.1399
+  depth 2: balanced acc 0.817  raw acc 0.837 (n=120, pos rate 0.75)
+  depth 3: balanced acc 0.792  raw acc 0.786 (n=120, pos rate 0.58)
+  depth 4: balanced acc 0.758  raw acc 0.732 (n=120, pos rate 0.53)
+  depth 5: balanced acc 0.775  raw acc 0.789 (n=120, pos rate 0.41)
+  depth 6: balanced acc 0.733  raw acc 0.770 (n=120, pos rate 0.37)
+  depth 7: balanced acc 0.633  raw acc 0.777 (n=120, pos rate 0.26)
+  depth 8: balanced acc 0.693  raw acc 0.833 (n=114, pos rate 0.23)
+  VAL step 1000: balanced acc 0.743
+step 1200 loss 0.1637
+step 1400 loss 0.0805
+step 1600 loss 0.1172
+step 1800 loss 0.1275
+step 2000 loss 0.0966
+  depth 2: balanced acc 0.825  raw acc 0.859 (n=120, pos rate 0.75)
+  depth 3: balanced acc 0.808  raw acc 0.817 (n=120, pos rate 0.58)
+  depth 4: balanced acc 0.700  raw acc 0.750 (n=120, pos rate 0.53)
+  depth 5: balanced acc 0.800  raw acc 0.810 (n=120, pos rate 0.41)
+  depth 6: balanced acc 0.792  raw acc 0.829 (n=120, pos rate 0.37)
+  depth 7: balanced acc 0.742  raw acc 0.826 (n=120, pos rate 0.26)
+  depth 8: balanced acc 0.754  raw acc 0.861 (n=114, pos rate 0.23)
+  VAL step 2000: balanced acc 0.774
+step 2200 loss 0.1169
+step 2400 loss 0.0576
+step 2600 loss 0.1038
+step 2800 loss 0.0986
+step 3000 loss 0.1121
+  depth 2: balanced acc 0.867  raw acc 0.906 (n=120, pos rate 0.75)
+  depth 3: balanced acc 0.858  raw acc 0.862 (n=120, pos rate 0.58)
+  depth 4: balanced acc 0.767  raw acc 0.814 (n=120, pos rate 0.53)
+  depth 5: balanced acc 0.792  raw acc 0.832 (n=120, pos rate 0.41)
+  depth 6: balanced acc 0.858  raw acc 0.853 (n=120, pos rate 0.37)
+  depth 7: balanced acc 0.767  raw acc 0.834 (n=120, pos rate 0.26)
+  depth 8: balanced acc 0.816  raw acc 0.865 (n=114, pos rate 0.23)
+  VAL step 3000: balanced acc 0.818
+step 3200 loss 0.1162
+step 3400 loss 0.0971
+step 3600 loss 0.1153
+step 3800 loss 0.0959
+step 4000 loss 0.0607
+  depth 2: balanced acc 0.867  raw acc 0.920 (n=120, pos rate 0.75)
+  depth 3: balanced acc 0.883  raw acc 0.888 (n=120, pos rate 0.58)
+  depth 4: balanced acc 0.758  raw acc 0.829 (n=120, pos rate 0.53)
+  depth 5: balanced acc 0.850  raw acc 0.858 (n=120, pos rate 0.41)
+  depth 6: balanced acc 0.867  raw acc 0.853 (n=120, pos rate 0.37)
+  depth 7: balanced acc 0.792  raw acc 0.853 (n=120, pos rate 0.26)
+  depth 8: balanced acc 0.816  raw acc 0.837 (n=114, pos rate 0.23)
+  VAL step 4000: balanced acc 0.833
+step 4200 loss 0.0902
+step 4400 loss 0.0863
+step 4600 loss 0.0710
+step 4800 loss 0.0927
+restored best val balanced acc 0.833
+  depth 2: balanced acc 0.741  raw acc 0.750 (n=166, pos rate 0.65)
+  depth 3: balanced acc 0.556  raw acc 0.531 (n=196, pos rate 0.56)
+  depth 4: balanced acc 0.678  raw acc 0.677 (n=230, pos rate 0.46)
+  depth 5: balanced acc 0.526  raw acc 0.540 (n=156, pos rate 0.35)
+  depth 6: balanced acc 0.490  raw acc 0.548 (n=104, pos rate 0.25)
+  depth 7: balanced acc 0.579  raw acc 0.769 (n=76, pos rate 0.18)
+  depth 8: balanced acc 0.517  raw acc 0.786 (n=58, pos rate 0.12)
+saved checkpoints/verifier_m2.pt

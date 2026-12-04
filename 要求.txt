@@ -1,0 +1,8 @@
+Topic: Choose any topic related to the course, including large language models, reasoning models, or LLM agents.
+
+Written report. Submit a PDF in the style of a short conference or workshop paper. The main text is limited to 8 pages, excluding references and appendices. State your research problem clearly at the outset. Describe your approach, results, and limitations.
+
+Source files and reproducibility. We will use an agent to reproduce the main results of every project. Submit your complete, runnable implementation in a public GitHub repository and include the repository link in your report’s abstract. The repository must include all source files, configuration files, and checkpoints needed for reproduction, along with a README that lists dependencies and versions, explains how to set up the environment and obtain any required data, and gives the exact commands to run the project and reproduce the main results.
+
+We will assess the novelty of the problem formulation or the soundness of the technical execution, as well as the clarity and quality of the report. 
+To help us evaluate your project, please make an effort to ensure that an agent can use your submitted code and instructions to reproduce and verify the main results reported in your report.

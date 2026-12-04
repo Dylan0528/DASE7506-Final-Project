@@ -1,0 +1,37 @@
+=== eval cot_s ===
+[cot_s] d=2 greedy=0.475 sc@16=0.465 cov@16=0.750 bon_out@16(g=0)=0.735 p(valid|correct)=0.95 [3s]
+[cot_s] d=3 greedy=0.390 sc@16=0.425 cov@16=0.755 bon_out@16(g=0)=0.680 p(valid|correct)=0.88 [4s]
+[cot_s] d=4 greedy=0.285 sc@16=0.275 cov@16=0.625 bon_out@16(g=0)=0.505 p(valid|correct)=0.80 [5s]
+[cot_s] d=5 greedy=0.170 sc@16=0.255 cov@16=0.595 bon_out@16(g=0)=0.440 p(valid|correct)=0.70 [6s]
+[cot_s] d=6 greedy=0.200 sc@16=0.215 cov@16=0.575 bon_out@16(g=0)=0.385 p(valid|correct)=0.53 [7s]
+[cot_s] d=7 greedy=0.110 sc@16=0.160 cov@16=0.530 bon_out@16(g=0)=0.330 p(valid|correct)=0.45 [8s]
+[cot_s] d=8 greedy=0.105 sc@16=0.090 cov@16=0.420 bon_out@16(g=0)=0.185 p(valid|correct)=0.45 [11s]
+saved results/eval_cot_s.json
+=== eval cot_m ===
+[cot_m] d=2 greedy=0.720 sc@16=0.725 cov@16=0.865 bon_out@16(g=0)=0.860 p(valid|correct)=0.99 [3s]
+[cot_m] d=3 greedy=0.660 sc@16=0.660 cov@16=0.850 bon_out@16(g=0)=0.850 p(valid|correct)=1.00 [5s]
+[cot_m] d=4 greedy=0.525 sc@16=0.545 cov@16=0.760 bon_out@16(g=0)=0.745 p(valid|correct)=0.97 [6s]
+[cot_m] d=5 greedy=0.440 sc@16=0.520 cov@16=0.725 bon_out@16(g=0)=0.710 p(valid|correct)=0.95 [8s]
+[cot_m] d=6 greedy=0.390 sc@16=0.420 cov@16=0.670 bon_out@16(g=0)=0.640 p(valid|correct)=0.93 [10s]
+[cot_m] d=7 greedy=0.305 sc@16=0.275 cov@16=0.645 bon_out@16(g=0)=0.560 p(valid|correct)=0.90 [11s]
+[cot_m] d=8 greedy=0.255 sc@16=0.255 cov@16=0.555 bon_out@16(g=0)=0.490 p(valid|correct)=0.85 [14s]
+saved results/eval_cot_m.json
+=== eval cot_l ===
+[cot_l] d=2 greedy=0.965 sc@16=0.955 cov@16=1.000 bon_out@16(g=0)=1.000 p(valid|correct)=1.00 [4s]
+[cot_l] d=3 greedy=0.960 sc@16=0.965 cov@16=0.985 bon_out@16(g=0)=0.985 p(valid|correct)=1.00 [7s]
+[cot_l] d=4 greedy=0.940 sc@16=0.940 cov@16=0.985 bon_out@16(g=0)=0.985 p(valid|correct)=1.00 [9s]
+[cot_l] d=5 greedy=0.905 sc@16=0.905 cov@16=0.970 bon_out@16(g=0)=0.970 p(valid|correct)=1.00 [11s]
+[cot_l] d=6 greedy=0.935 sc@16=0.930 cov@16=0.985 bon_out@16(g=0)=0.980 p(valid|correct)=1.00 [14s]
+[cot_l] d=7 greedy=0.905 sc@16=0.895 cov@16=0.970 bon_out@16(g=0)=0.965 p(valid|correct)=1.00 [17s]
+[cot_l] d=8 greedy=0.880 sc@16=0.890 cov@16=0.970 bon_out@16(g=0)=0.960 p(valid|correct)=1.00 [22s]
+saved results/eval_cot_l.json
+=== eval direct_m ===
+[direct_m] d=2 greedy=0.000 sc@16=0.005 cov@16=0.135 [1s]
+[direct_m] d=3 greedy=0.010 sc@16=0.005 cov@16=0.090 [1s]
+[direct_m] d=4 greedy=0.015 sc@16=0.010 cov@16=0.115 [1s]
+[direct_m] d=5 greedy=0.005 sc@16=0.000 cov@16=0.095 [1s]
+[direct_m] d=6 greedy=0.010 sc@16=0.000 cov@16=0.100 [1s]
+[direct_m] d=7 greedy=0.005 sc@16=0.005 cov@16=0.085 [1s]
+[direct_m] d=8 greedy=0.005 sc@16=0.000 cov@16=0.120 [1s]
+saved results/eval_direct_m.json
+EVAL DONE

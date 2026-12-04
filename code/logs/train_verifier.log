@@ -1,0 +1,54 @@
+building train data...
+  data 16/1500
+  data 176/1500
+  data 336/1500
+  data 496/1500
+  data 656/1500
+  data 816/1500
+  data 976/1500
+  data 1136/1500
+  data 1296/1500
+  data 1456/1500
+building test data...
+  data 16/200
+  data 176/200
+train rows 12000  test rows 1600  positive rate 0.451
+verifier params 2264256 block 184
+step 0 loss 3.2457
+step 200 loss 0.2340
+step 400 loss 0.1821
+step 600 loss 0.1663
+step 800 loss 0.1192
+step 1000 loss 0.0927
+step 1200 loss 0.1105
+step 1400 loss 0.0860
+step 1600 loss 0.1310
+step 1800 loss 0.0894
+step 2000 loss 0.0846
+step 2200 loss 0.0919
+step 2400 loss 0.0968
+step 2600 loss 0.1060
+step 2800 loss 0.1047
+step 3000 loss 0.0934
+step 3200 loss 0.1162
+step 3400 loss 0.0582
+step 3600 loss 0.0590
+step 3800 loss 0.0810
+step 4000 loss 0.0566
+step 4200 loss 0.0320
+step 4400 loss 0.0667
+step 4600 loss 0.0567
+step 4800 loss 0.1280
+step 5000 loss 0.0621
+step 5200 loss 0.0444
+step 5400 loss 0.0455
+step 5600 loss 0.0396
+step 5800 loss 0.0686
+  depth 2: balanced acc 0.629  raw acc 0.650 (n=170, pos rate 0.65)
+  depth 3: balanced acc 0.613  raw acc 0.616 (n=194, pos rate 0.57)
+  depth 4: balanced acc 0.598  raw acc 0.601 (n=234, pos rate 0.47)
+  depth 5: balanced acc 0.631  raw acc 0.629 (n=168, pos rate 0.38)
+  depth 6: balanced acc 0.520  raw acc 0.668 (n=102, pos rate 0.25)
+  depth 7: balanced acc 0.641  raw acc 0.793 (n=78, pos rate 0.19)
+  depth 8: balanced acc 0.421  raw acc 0.734 (n=76, pos rate 0.15)
+saved checkpoints/verifier_m.pt

@@ -1,0 +1,32 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.swp
+
+# ---- WorkBuddy session data (not part of the deliverable) ----
+.workbuddy/
+
+# ---- Scratch / superseded artifacts ----
+# Earlier draft before the template restyle, and the namespace-rewritten
+# copy of the template used as a build intermediate. Both are regenerable.
+report_draft.docx
+report/template_t.docx
+docs/
+
+# ---- Local runs you do not want in the repo ----
+# Trained weights and result JSONs ARE tracked (small, and they make the
+# reported numbers re-derivable without retraining). Anything else that
+# lands here from a local experiment is ignored.
+code/checkpoints/*.tmp
+code/checkpoints/scratch_*
+code/logs/*.tmp
+code/results/scratch_*

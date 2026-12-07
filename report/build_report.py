@@ -23,8 +23,8 @@ CKPT = os.path.join(CODE, "checkpoints")
 # --------------------------------------------------------------- author / repo
 # Fill these two in before submitting. They are the only two things in the
 # report that are not derived from a result file.
-AUTHOR_NAME = os.environ.get("AUTHOR_NAME", "Student Name")
-AUTHOR_EMAIL = os.environ.get("AUTHOR_EMAIL", "u1234567@connect.hku.hk")
+AUTHOR_NAME = os.environ.get("AUTHOR_NAME", "Chen Hongjin")
+AUTHOR_EMAIL = os.environ.get("AUTHOR_EMAIL", "u3674727@connect.hku.hk")
 REPO_FALLBACK = "https://github.com/<your-account>/verifier-breakeven"
 
 
@@ -386,7 +386,9 @@ def build():
         "fly, so no batch is seen twice and no training set can be memorised. A fourth model "
         "of the middle size is trained on the same distribution with the intermediate steps "
         "removed — it must emit the answer directly — which isolates the contribution of the "
-        "trace.", style="Body Text")
+        "trace. Table I summarises the four runs: only width, depth and target format differ "
+        "between them, the Train column is wall-clock minutes on one RTX 3060 Laptop GPU, and "
+        "Test is the number of evaluation problems per depth.", style="Body Text")
 
     rows = []
     labels = {"cot_s": "CoT small", "cot_m": "CoT medium", "cot_l": "CoT large",
@@ -397,11 +399,7 @@ def build():
                      "CoT" if d["fmt"] == "cot" else "answer",
                      f"{TRAIN_MIN.get(t, 0):.1f}", f"{d['n_tasks']}"])
     r.table(["Model", "Params", "Target", "Train", "Test"],
-            rows, caption="Trained policies. All share the optimiser, the data distribution "
-                          "and the step budget (5,000 steps, batch 128); only width, depth "
-                          "and target format differ. Train is wall-clock minutes on one RTX "
-                          "3060 Laptop GPU; Test is the number of evaluation problems per "
-                          "depth.",
+            rows, caption="Trained policies.",
             widths=[2.05, 1.25, 1.35, 1.15, 1.05], font=7.5)
 
     r.par(
@@ -485,6 +483,12 @@ def build():
         "an opportunity exploitable.", style="Body Text")
 
     # table: gamma = 0 for the middle model
+    r.par(
+        f"Table II puts the five quantities side by side for the "
+        f"{res[mid]['params']/1e6:.2f}M model at budget N={Nmax} with the exact verifier "
+        f"(γ=0). Cov. is coverage, the ceiling for any selector; P(v|c) is the fraction of "
+        "correct sampled answers that also carry a derivation the checker accepts. Full grids "
+        "for all three models are in the repository.", style="Body Text")
     rows = []
     for d in depths:
         b = res[mid]["depths"][str(d)]
@@ -494,11 +498,7 @@ def build():
                      f3(b["coverage"][str(Nmax)]),
                      f"{b['p_valid_given_correct']:.2f}"])
     r.table(["d", "Greedy", "SC", "BoN-o", "BoN-p", "Cov.", "P(v|c)"], rows,
-            caption=f"Accuracy of the {res[mid]['params']/1e6:.2f}M CoT model with an exact "
-                    f"verifier (γ=0), N={Nmax}. Cov. is coverage, the ceiling for any "
-                    "selector. P(v|c) is the fraction of correct sampled answers that also "
-                    "carry a derivation the checker accepts. Full grids for all three "
-                    "models are in the repository.",
+            caption=f"Accuracy at N={Nmax} with an exact verifier.",
             widths=[0.6, 1.5, 1.2, 1.3, 1.3, 1.0, 1.0], font=7)
 
     r.par(
@@ -594,6 +594,13 @@ def build():
                       width_cm=17.2)
 
     # table: gamma* grid at N=Nmax
+    r.par(
+        f"Table III collects γ* over all {len(order)*len(depths)} cells at budget N={Nmax}, "
+        "each read against self-consistency. S, M and L are the "
+        f"{res[order[0]]['params']/1e6:.2f}, {res[order[1]]['params']/1e6:.2f} and "
+        f"{res[order[-1]]['params']/1e6:.2f}M CoT policies; -o is an outcome and -p a process "
+        "verifier. A leading '>' marks a pair of curves that do not cross below γ=0.5, so the "
+        "entry is a lower bound.", style="Body Text")
     rows = []
     abbr = {"cot_s": "S", "cot_m": "M", "cot_l": "L"}
     for t in order:
@@ -605,17 +612,12 @@ def build():
                 row.append(("" if ok else ">") + f"{g:.2f}")
             rows.append(row)
     r.table(["Vfy"] + [f"d={d}" for d in depths], rows,
-            caption=f"Break-even verifier error rate γ* at N={Nmax}, against "
-                    "self-consistency. S/M/L are the "
-                    f"{res[order[0]]['params']/1e6:.2f}/{res[order[1]]['params']/1e6:.2f}/"
-                    f"{res[order[-1]]['params']/1e6:.2f}M CoT models, -o an outcome and -p a "
-                    "process verifier. A leading '>' means the curves do not cross below "
-                    "γ=0.5, so the value is a lower bound.",
+            caption=f"Break-even verifier error rate at N={Nmax}.",
             widths=[0.80] + [0.96] * len(depths), font=6.5)
 
     r.heading("What actually limits reranking", 2)
     r.par(
-        "If precision is not the constraint, what is? Table I's last column and Fig. 4 give "
+        "If precision is not the constraint, what is? Table II's last column and Fig. 4 give "
         "the answer. For the largest model the exact verifier realises coverage to within the "
         f"0.5-point granularity of {n_tasks} problems, because P(v|c)=1.00 at every depth: "
         "every correct answer comes with a valid chain, so the checker has nothing to reject. "
@@ -672,13 +674,14 @@ def build():
             v_step.append(g_s < gs)
             rows.append([str(d), f"{gs:.2f}", f"{g_o:.2f}", f"{g_s:.2f}",
                          "yes" if g_s < gs else "no", str(sacc[d]["n"])])
+        r.par(
+            "Table IV places both verifiers on the break-even axis of Table III: γ* is the "
+            f"outcome-verifier crossover for the {res[mid]['params']/1e6:.2f}M policy, while "
+            "γ ORM and γ PRM are the measured error rates (1 − class-balanced accuracy) on "
+            "fresh problems, for an outcome and a step-level verifier trained on the same "
+            "supervision. 'yes' marks the cells where γ PRM < γ*.", style="Body Text")
         r.table(["d", "γ*", "γ ORM", "γ PRM", "PRM ok", "n"], rows,
-                caption="Error rates of two trained verifiers against the break-even level "
-                        f"γ* of Table III at N={Nmax}. γ* is the outcome-verifier crossover "
-                        f"for the {res[mid]['params']/1e6:.2f}M policy. γ ORM and γ PRM are "
-                        "measured error rates (1 − class-balanced accuracy) on fresh problems "
-                        "for an outcome and a step-level verifier trained on the same "
-                        "supervision. 'yes' marks γ PRM < γ*.",
+                caption="Trained verifiers against the break-even level.",
                 widths=[0.65, 1.15, 1.45, 1.45, 1.55, 1.15], font=7)
 
         n_ok_s = sum(v_step)

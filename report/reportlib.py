@@ -189,6 +189,18 @@ class Report:
                 p.alignment = (WD_ALIGN_PARAGRAPH.CENTER if (align is None or align[j] == "c")
                                else WD_ALIGN_PARAGRAPH.LEFT)
                 self._add_runs(p, str(v), size=font)
+        # Keep the float atomic: no row may break across a column, and every
+        # row but the last is tied to the one below it, so Word moves the whole
+        # table (with its caption) instead of spilling two rows into the next
+        # column. Without this a short caption can split a table in half.
+        for i, row in enumerate(t.rows):
+            trPr = row._tr.get_or_add_trPr()
+            if not trPr.xpath("./w:cantSplit"):
+                trPr.append(trPr.makeelement(qn("w:cantSplit"), {}))
+            if i < len(t.rows) - 1:
+                for cell in row.cells:
+                    for p in cell.paragraphs:
+                        p.paragraph_format.keep_with_next = True
         if widths:
             t.alignment = WD_ALIGN_PARAGRAPH.CENTER
             t.autofit = False

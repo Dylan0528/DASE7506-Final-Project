@@ -15,11 +15,20 @@ desktop.ini
 # ---- WorkBuddy session data (not part of the deliverable) ----
 .workbuddy/
 
+# ---- Course material and the paper itself: kept local, not shipped ----
+# The repository ships the runnable implementation, the checkpoints and the
+# result JSONs. The assignment brief, the conference template and the built
+# report belong to the submission, not to the repo, so they are ignored here
+# (the files stay in the working tree).
+要求.txt
+template.docx
+report/
+7506AML_Final_Project_Report.pdf
+
 # ---- Scratch / superseded artifacts ----
 # Earlier draft before the template restyle, and the namespace-rewritten
 # copy of the template used as a build intermediate. Both are regenerable.
 report_draft.docx
-report/template_t.docx
 docs/
 
 # ---- Local runs you do not want in the repo ----

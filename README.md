@@ -36,12 +36,15 @@ step-level model reaches `γ` 0.23–0.47, below `γ*` at 5 of 7 depths.
 
 | path | contents |
 |---|---|
-| `7506AML_Final_Project_Report.pdf` | the submitted paper (6 pages, IEEE conference format) |
-| `report/` | paper source: `build_report.py` generates `report.docx` from `code/results/*.json`, so every number in the text is read from a result file rather than typed by hand |
 | `code/` | all experiments — model, training, evaluation, verifiers, figures; see [`code/README.md`](code/README.md) for the full walkthrough |
-| `code/results/` | per-cell JSON behind every table and figure |
-| `code/checkpoints/` | trained weights (1.4–9 MB each), committed so results can be re-derived without retraining |
-| `template.docx`, `要求.txt` | course template and assignment brief |
+| `code/src/` | the implementation: synthetic task + exact checker, Transformer, training, sampling, both verifier trainers |
+| `code/results/` | per-cell JSON behind every table and figure of the report |
+| `code/checkpoints/` | trained weights (1.4–9 MB each) and the cached sampler output, committed so results can be re-derived without retraining |
+| `code/figures/`, `code/logs/` | the five figures and the training/eval logs of the reported run |
+
+Only the implementation, the checkpoints and the result files are shipped. The course
+template, the assignment brief and the built report are submission artefacts and are
+deliberately kept out of the repository.
 
 ## Reproducing
 
@@ -56,12 +59,15 @@ python code/src/analyze.py # prints gamma* and the report tables
 python code/src/plots.py   # regenerates the five figures
 ```
 
-Then `python report/build_report.py` rebuilds the paper from those JSON files. Details,
-design notes and the single-cell sanity check are in [`code/README.md`](code/README.md).
+If you only want to verify the headline numbers, skip both training steps: `analyze.py` reads
+`code/results/*.json`, which are committed, and prints `γ*` per cell together with the median
+and interquartile range. Dependencies, exact versions, the environment setup and a one-minute
+single-cell sanity check are in [`code/README.md`](code/README.md).
 
 ## Scope
 
 Models are ≤ 2.3 M parameters trained from scratch on synthetic multi-step arithmetic, and
 the injected verifier noise is independent and symmetric. The `γ*` values here should be read
 as a statement about the *structure* of the comparison, not as predictions for frontier LLMs
-with correlated, overconfident reward models. Limitations are discussed in the paper.
+with correlated, overconfident reward models. Limitations are discussed in the accompanying
+report.

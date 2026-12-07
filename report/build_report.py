@@ -871,6 +871,7 @@ def build():
         style="Body Text")
 
     out = os.path.join(HERE, "report.docx")
+    r.strip_preprint_notice()
     r.save(out)
     print("saved", out)
     print(f"gamma* medians: N4={gstar[4]:.2f} N8={gstar[8]:.2f} N{Nmax}={gstar[Nmax]:.2f} "

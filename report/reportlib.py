@@ -254,6 +254,26 @@ class Report:
             p.add_run("\t(" + str(number) + ")")
         return p
 
+    def strip_preprint_notice(self):
+        """Drop the template's placeholder copyright line from the page footer.
+
+        The IEEE template ships `XXX-X-XXXX-XXXX-X/XX/$XX.00 ©20XX IEEE` in the
+        first-page footer of every section. It is a camera-ready artefact, not
+        part of the submission, so the runs that carry it are removed here.
+        """
+        for sec in self.doc.sections:
+            for footer in (sec.first_page_footer, sec.footer):
+                try:
+                    if footer.is_linked_to_previous:
+                        continue
+                except Exception:
+                    pass
+                for p in footer.paragraphs:
+                    for run in list(p.runs):
+                        if "20XX" in run.text or "XXX-X-XXXX" in run.text:
+                            run._r.getparent().remove(run._r)
+        return self
+
     def save(self, path):
         self.doc.save(path)
         return path

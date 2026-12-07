@@ -42,10 +42,6 @@ step-level model reaches `γ` 0.23–0.47, below `γ*` at 5 of 7 depths.
 | `code/checkpoints/` | trained weights (1.4–9 MB each) and the cached sampler output, committed so results can be re-derived without retraining |
 | `code/figures/`, `code/logs/` | the five figures and the training/eval logs of the reported run |
 
-Only the implementation, the checkpoints and the result files are shipped. The course
-template, the assignment brief and the built report are submission artefacts and are
-deliberately kept out of the repository.
-
 ## Reproducing
 
 Everything is synthetic, seeded, and runs on one 6 GB laptop GPU in about two hours end to

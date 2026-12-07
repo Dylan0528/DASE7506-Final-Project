@@ -21,15 +21,17 @@ asks which of the two requirements actually binds in practice.
 ## The answer, in one paragraph
 
 Coverage binds, not precision. Over 21 (model, depth) cells evaluated at matched sampling
-budget, self-consistency is statistically indistinguishable from greedy decoding (≤ 8 points
-apart everywhere), while a verifier only needs an error rate below a median `γ* ≈ 0.38`
-(IQR 0.32–0.43) to beat it. That bar is easy — a noisy boolean verifier clears it in most
+budget, self-consistency is statistically indistinguishable from greedy decoding (within 8
+points everywhere, and inside the ±3.5-point standard error of a 200-problem cell in 17 of
+them), while a verifier only needs an error rate below a median `γ* ≈ 0.35` to beat it — 0.35
+pooled over the N ∈ {4, 8, 16} grids, IQR 0.29–0.41, n = 59 of 63 cells (the remaining four
+never cross below `γ = 0.5`). That bar is easy — a noisy boolean verifier clears it in most
 cells. What is *not* easy is that best-of-N can only rerank derivations that are actually
 certifiable: for the 0.36M model at depth 8, only 45 % of correct answers come with a valid
-chain of steps, so a verifier with 32 samples in hand can recover just 8 points of accuracy
-even though the samples are there. Learned verifiers confirm the same story from the other
-side: an outcome reward model scores 0.83 on held-out samples of its training problems but
-0.56 on fresh ones (memorisation, `γ ≈ 0.44`, above break-even at 4 of 7 depths), and a
+chain of steps, so even with 16 samples and a perfect checker best-of-N recovers just 8 of the
+33 points that greedy-to-pass@16 offers. Learned verifiers confirm the same story from the
+other side: an outcome reward model scores 0.83 on held-out samples of its training problems
+but 0.56 on fresh ones (memorisation, `γ ≈ 0.44`, above break-even at 5 of 7 depths), and a
 step-level model reaches `γ` 0.23–0.47, below `γ*` at 5 of 7 depths.
 
 ## Repository layout
@@ -44,16 +46,19 @@ step-level model reaches `γ` 0.23–0.47, below `γ*` at 5 of 7 depths.
 
 ## Reproducing
 
-Everything is synthetic, seeded, and runs on one 6 GB laptop GPU in about two hours end to
+Everything is synthetic, seeded, and runs on one 6 GB laptop GPU in about an hour end to
 end. No downloads, no pretrained weights, no dataset to obtain.
 
 ```bash
 python -m pip install -r code/requirements.txt
 bash code/run_train.sh     # ~35 min, or skip: checkpoints are committed
-bash code/run_eval.sh      # ~45 min -> code/results/eval_*.json
+bash code/run_eval.sh      # ~4 min -> code/results/eval_*.json
 python code/src/analyze.py # prints gamma* and the report tables
 python code/src/plots.py   # regenerates the five figures
 ```
+
+Re-running these commands returns the committed JSON and figures unchanged: task generation,
+the γ flip stream and policy sampling are all seeded (see section 7 of `code/README.md`).
 
 If you only want to verify the headline numbers, skip both training steps: `analyze.py` reads
 `code/results/*.json`, which are committed, and prints `γ*` per cell together with the median

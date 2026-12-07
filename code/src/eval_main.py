@@ -120,6 +120,12 @@ def main():
         tasks = [make_task(rng, depth, lo, hi) for _ in range(args.n_tasks)]
         prompts = [t.prompt() for t in tasks]
 
+        # Policy sampling draws from the *global* torch RNG (model.generate ->
+        # torch.multinomial), unlike task generation and the gamma flips which
+        # use local Random instances. Seed it per depth, so a cell is
+        # reproducible and does not depend on which other depths ran first.
+        torch.manual_seed(args.seed * 1000 + depth)
+
         samples = sample_many(model, prompts, args.n_max, temperature=args.temperature,
                               max_new_tokens=args.max_new_tokens, device=device,
                               batch_size=args.batch_size, top_k=args.top_k)

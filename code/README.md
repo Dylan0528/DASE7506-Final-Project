@@ -38,7 +38,7 @@ precision.
 | `src/analyze.py` | break-even `γ*`, the tables printed in the report |
 | `src/plots.py` | the five figures used in the report |
 | `run_train.sh` | trains all four policies sequentially (~35 min total) |
-| `run_eval.sh` | evaluates every checkpoint (~45 min total) |
+| `run_eval.sh` | evaluates every checkpoint (~4 min total) |
 | `checkpoints/` | trained weights + metadata (`*.pt`, `*.json`) — committed |
 | `results/` | per-cell JSON with every (N, γ) number in the report — committed |
 | `figures/` | PNGs used in the report — committed |
@@ -73,7 +73,8 @@ into that interpreter, or point them elsewhere with `PY=/path/to/python bash run
 ## 4. Reproduce the main results
 
 All commands are run **from this `code/` directory**. Total wall-clock on the reference GPU
-is about 2 hours; every step below is deterministic given the seed.
+is about an hour (35 min of training, 4 min of evaluation, the rest for the two verifiers and
+the figures).
 
 ```bash
 # (0) optional: only if you want to retrain from scratch. Pre-trained
@@ -82,7 +83,7 @@ bash run_train.sh                     # ~35 min: cot_s, cot_m, cot_l, direct_m
                                       # override the budget with STEPS=2000 bash run_train.sh
 
 # (1) main experiment: 200 problems x depth x 16 samples per model, T=0.5
-bash run_eval.sh                      # ~45 min -> results/eval_{cot_s,cot_m,cot_l,direct_m}.json
+bash run_eval.sh                      # ~4 min -> results/eval_{cot_s,cot_m,cot_l,direct_m}.json
                                       # N=200 MAXN=16 BS=16 are the reported settings
 
 # (2) two learned verifiers on the same supervision (samples from cot_m).
@@ -165,12 +166,30 @@ depth 8 to ~0.48 at depth 2; the 2.27M model is at ~0.88–0.97; median `γ*` ov
 
 ## 7. Determinism
 
-Task generation, training batches, and sampling all take explicit seeds (`--seed 0` for
-training, `--seed 7` for the evaluation problems, fixed seeds inside the verifier data
-builder). `torch.manual_seed` is set in every entry point. Re-running the commands above on
-the same hardware reproduces the reported numbers to the printed precision; on different
-hardware only the last decimal of the floating-point reductions can differ, which does not
-change any reported figure.
+Every source of randomness is seeded, and `results/` was produced by exactly the commands in
+section 4, so re-running them returns the committed JSON and figures unchanged.
+
+* **Task generation** and the **γ flip stream** use local `random.Random` instances derived from
+  `--seed` (`seed * 1000 + depth` and `(seed, depth, N, γ)` respectively), so a cell does not
+  depend on which other cells ran before it.
+* **Training** (`train.py`, `train_verifier.py`, `train_step_verifier.py`) calls
+  `torch.manual_seed(args.seed)` at the top of `main()`.
+* **Policy sampling** is the one step that draws from the *global* torch RNG
+  (`model.generate` → `torch.multinomial`). `eval_main.py` seeds it per depth immediately
+  before sampling for the same reason as above. Greedy decoding is argmax and therefore
+  deterministic by construction; it is bit-identical across runs.
+* The **learned verifiers** read the committed sample cache (`checkpoints/vdata_*.pt`) rather
+  than resampling the policy, so their supervision is fixed.
+
+Two caveats worth knowing:
+
+1. Sampling is seeded, not variance-free. On 200 problems the standard error of an accuracy
+   estimate is ≈3.5 points, so two independent seeds give γ* medians that differ by a few
+   hundredths — we quote medians over cells for that reason. Changing `--seed` changes the
+   numbers by about that much; keeping it fixed makes them repeatable.
+2. On different hardware, floating-point reductions may differ in the last bits, which can
+   occasionally flip a `torch.multinomial` draw. That is outside our control; the resulting
+   differences stay below the standard error above.
 
 ## 8. Limitations (also in the report)
 

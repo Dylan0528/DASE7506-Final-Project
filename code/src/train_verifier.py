@@ -206,7 +206,9 @@ def main():
     rng_split = random.Random(args.seed + 7)
     shuffled = list(range(len(train_rows)))
     rng_split.shuffle(shuffled)
-    n_val = max(200, len(train_rows) // 7)
+    # at least 200 held-out rows, but never so many that the fitting set empties
+    # (a shrunk --n_train for a quick run would otherwise end up with 0 fit rows)
+    n_val = min(max(200, len(train_rows) // 7), max(1, len(train_rows) - 1))
     val_idx = set(shuffled[:n_val])
     fit_rows = [r for i, r in enumerate(train_rows) if i not in val_idx]
     val_rows = [train_rows[i] for i in sorted(val_idx)]

@@ -2,7 +2,7 @@
 # Evaluate every trained checkpoint under the compute-matched protocol.
 set -u
 cd "$(dirname "$0")"
-PY=${PY:-/c/python312/python}
+PY=${PY:-python}
 N=${N:-200}
 MAXN=${MAXN:-16}
 BS=${BS:-16}

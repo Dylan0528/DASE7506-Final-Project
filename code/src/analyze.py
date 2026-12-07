@@ -33,27 +33,40 @@ def gamma_star(block, key, N, ref):
     return gs[-1], False, "above"
 
 
+def budgets(d):
+    """Sampling budgets present in a result file, largest first.
+
+    Read from the data rather than hard-coded, so the script also works on a
+    quick re-run with a smaller MAXN.
+    """
+    first = d["depths"][sorted(d["depths"], key=int)[0]]
+    return sorted((int(k) for k in first["sc"]), reverse=True)
+
+
 def main():
     res = load()
     tags = [t for t in ("cot_s", "cot_m", "cot_l") if t in res]
     for t in tags + (["direct_m"] if "direct_m" in res else []):
         d = res[t]
-        print(f"\n=== {t}  params={d['params']:,}  fmt={d['fmt']}  N={d['n_max']} ===")
-        hdr = f"{'d':>2} {'greedy':>6} {'SC16':>6} {'BoNout':>6} {'BoNproc':>7} {'cov':>5} {'samp':>5} {'valid':>5} {'p(v|c)':>6}"
+        N = str(max(budgets(d)))
+        print(f"\n=== {t}  params={d['params']:,}  fmt={d['fmt']}  N={N} ===")
+        hdr = (f"{'d':>2} {'greedy':>6} {'SC'+N:>6} {'BoNout':>6} {'BoNproc':>7} "
+               f"{'cov':>5} {'samp':>5} {'valid':>5} {'p(v|c)':>6}")
         print(hdr)
         for k in sorted(d["depths"], key=int):
             b = d["depths"][k]
-            N = str(d["n_max"])
             bo = b["bon_out"]["0.0"][N]
             bp = b["bon_proc"]["0.0"][N] if b["bon_proc"]["0.0"] else float("nan")
             print(f"{k:>2} {b['greedy']:6.3f} {b['sc'][N]:6.3f} {bo:6.3f} {bp:7.3f} "
                   f"{b['coverage'][N]:5.3f} {b['sample_correct']:5.3f} {b['sample_valid']:5.3f} "
                   f"{b['p_valid_given_correct']:6.2f}")
 
-    print("\n=== gamma* (outcome verifier vs SC), N=16 / N=8 / N=4 ===")
+    grid = budgets(res[tags[0]])[:3]
+    print("\n=== gamma* (outcome verifier vs SC), "
+          + " / ".join(f"N={n}" for n in grid) + " ===")
     for t in tags:
         print(f"-- {t}")
-        for N in (16, 8, 4):
+        for N in grid:
             row = []
             for k in sorted(res[t]["depths"], key=int):
                 b = res[t]["depths"][k]
@@ -61,20 +74,21 @@ def main():
                 row.append(f"d{k}:{g:.2f}{'' if ok else ('>' if where == 'above' else '<')}")
             print(f"   N={N:<2} " + "  ".join(row))
 
-    print("\n=== gamma* (process verifier vs SC), N=16 ===")
+    top = str(max(budgets(res[tags[0]])))
+    print(f"\n=== gamma* (process verifier vs SC), N={top} ===")
     for t in tags:
         row = []
         for k in sorted(res[t]["depths"], key=int):
             b = res[t]["depths"][k]
-            g, ok, where = gamma_star(b, "bon_proc", 16, b["sc"]["16"])
+            g, ok, where = gamma_star(b, "bon_proc", int(top), b["sc"][top])
             row.append(f"d{k}:{g:.2f}{'' if ok else ('>' if where == 'above' else '<')}")
         print(f"   {t}  " + "  ".join(row))
 
-    print("\n=== headroom (BoN(0) - greedy) and (cov - BoN(0)), N=16 ===")
+    print(f"\n=== headroom (BoN(0) - greedy) and (cov - BoN(0)), N={top} ===")
     for t in tags:
         b = res[t]["depths"]
-        h = [f"d{k}:{b[k]['bon_out']['0.0']['16'] - b[k]['greedy']:+.3f}" for k in sorted(b, key=int)]
-        g = [f"d{k}:{b[k]['coverage']['16'] - b[k]['bon_out']['0.0']['16']:+.3f}" for k in sorted(b, key=int)]
+        h = [f"d{k}:{b[k]['bon_out']['0.0'][top] - b[k]['greedy']:+.3f}" for k in sorted(b, key=int)]
+        g = [f"d{k}:{b[k]['coverage'][top] - b[k]['bon_out']['0.0'][top]:+.3f}" for k in sorted(b, key=int)]
         print(f"   {t} headroom " + " ".join(h))
         print(f"   {t} gap      " + " ".join(g))
 

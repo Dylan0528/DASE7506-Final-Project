@@ -39,3 +39,6 @@ code/checkpoints/*.tmp
 code/checkpoints/scratch_*
 code/logs/*.tmp
 code/results/scratch_*
+
+# submission copy named for the course drop-box
+DASE7506_*.pdf

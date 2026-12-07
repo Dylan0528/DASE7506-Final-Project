@@ -67,6 +67,9 @@ Exact versions used for the reported numbers:
 GPU used: NVIDIA RTX 3060 Laptop, 6 GB. No other dependency is needed — the tokenizer,
 the model, the sampler and the verifier are all implemented in this repository.
 
+The two shell scripts call whichever `python` is first on `PATH`; install the requirements
+into that interpreter, or point them elsewhere with `PY=/path/to/python bash run_eval.sh`.
+
 ## 4. Reproduce the main results
 
 All commands are run **from this `code/` directory**. Total wall-clock on the reference GPU

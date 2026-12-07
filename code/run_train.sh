@@ -2,7 +2,7 @@
 # Train all policy models sequentially. Override STEPS to change the budget.
 set -u
 cd "$(dirname "$0")"
-PY=${PY:-/c/python312/python}
+PY=${PY:-python}
 STEPS=${STEPS:-5000}
 COMMON="--batch_size 128 --lr 1.2e-3 --block_size 192 --depths 2,3,4,5,6,7,8 --op_lo 10 --op_hi 999 --seed 0 --eval_every 1000"
 

@@ -28,6 +28,18 @@ C_GREY = "#555555"
 C_GREEN = "#2e7d4f"
 
 
+def top_N(res, tag):
+    """Largest sampling budget present for a tag (16 for the reported runs).
+
+    Read from the data so the figures still render after a cheaper re-run
+    with a smaller MAXN.
+    """
+    blk = res[tag]["depths"]
+    d0 = sorted(blk, key=int)[0]
+    return str(max(int(k) for k in blk[d0]["coverage"]))
+
+
+
 def load(paths):
     out = {}
     for p in paths:
@@ -67,14 +79,16 @@ def fig_depth(res, out):
     ax = axes[1]
     for t in tags:
         blk = res[t]["depths"]
-        ys = [blk[str(d)]["coverage"]["16"] for d in depths]
+        N = top_N(res, t)
+        ys = [blk[str(d)]["coverage"][N] for d in depths]
         gs = [blk[str(d)]["greedy"] for d in depths]
-        ax.plot(depths, ys, "^-", color=cols[t], label=f"coverage@16, {res[t]['params']/1e6:.2f}M")
+        ax.plot(depths, ys, "^-", color=cols[t], label=f"coverage@{N}, {res[t]['params']/1e6:.2f}M")
         ax.plot(depths, gs, "o--", color=cols[t], alpha=0.55)
     ax.set_xlabel("chain depth $d$")
     ax.set_ylabel("accuracy")
     ax.set_ylim(-0.03, 1.0)
-    ax.set_title("(b) sampling headroom (solid: N=16, dashed: greedy)", loc="left")
+    ax.set_title(f"(b) sampling headroom (solid: N={top_N(res, tags[0])}, dashed: greedy)",
+                 loc="left")
     ax.grid(alpha=0.22, lw=0.4)
     ax.legend(loc="lower right", fontsize=6.5, handlelength=1.4, borderaxespad=0.25,
               frameon=True, facecolor="white", edgecolor="0.8", framealpha=0.9)
@@ -110,20 +124,21 @@ def fig_vs_N(res, out, tag="cot_m", ds=(2, 5, 8)):
     plt.close(fig)
 
 
-def fig_vs_gamma(res, out, tag="cot_m", ds=(2, 5, 8), N=16):
+def fig_vs_gamma(res, out, tag="cot_m", ds=(2, 5, 8), N=None):
     depths = [d for d in ds if str(d) in res.get(tag, {}).get("depths", {})]
     if not depths:
         return
+    N = str(N) if N is not None else top_N(res, tag)
     fig, axes = plt.subplots(1, len(depths), figsize=(6.7, 2.1), sharey=True)
     axes = np.atleast_1d(axes)
     for ax, d in zip(axes, depths):
         blk = res[tag]["depths"][str(d)]
         gs = sorted(float(g) for g in blk["bon_out"])
-        ax.plot(gs, [blk["bon_out"][str(g)][str(N)] for g in gs], "o-", color=C_BLUE,
+        ax.plot(gs, [blk["bon_out"][str(g)][N] for g in gs], "o-", color=C_BLUE,
                 label="outcome verifier")
-        ax.plot(gs, [blk["bon_proc"][str(g)][str(N)] for g in gs], "^--", color=C_RED,
+        ax.plot(gs, [blk["bon_proc"][str(g)][N] for g in gs], "^--", color=C_RED,
                 label="process verifier")
-        ax.axhline(blk["sc"][str(N)], color=C_ORANGE, ls=":", lw=1.0, label="self-consistency")
+        ax.axhline(blk["sc"][N], color=C_ORANGE, ls=":", lw=1.0, label="self-consistency")
         ax.set_xlabel(r"verifier error rate $\gamma$")
         ax.set_title(f"$d$={d}, $N$={N}", loc="left")
         ax.grid(alpha=0.22, lw=0.4)
@@ -154,10 +169,11 @@ def fig_gap(res, out):
     ax = axes[1]
     for t in tags:
         blk = res[t]["depths"]
-        ys = [blk[str(d)]["coverage"]["16"] - blk[str(d)]["bon_out"]["0.0"]["16"] for d in depths]
+        N = top_N(res, t)
+        ys = [blk[str(d)]["coverage"][N] - blk[str(d)]["bon_out"]["0.0"][N] for d in depths]
         ax.plot(depths, ys, "s-", color=cols[t], label=f"{res[t]['params']/1e6:.2f}M")
     ax.set_xlabel("chain depth $d$")
-    ax.set_ylabel("coverage@16 $-$ BoN@16")
+    ax.set_ylabel(f"coverage@{top_N(res, tags[0])} $-$ BoN@{top_N(res, tags[0])}")
     ax.set_title("(b) headroom a perfect verifier cannot reach", loc="left")
     ax.grid(alpha=0.22, lw=0.4)
     fig.tight_layout(pad=0.3)
